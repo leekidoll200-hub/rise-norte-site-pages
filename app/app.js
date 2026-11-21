@@ -954,7 +954,7 @@
             el("td", { text: w ? n + "/" + STEPS.length + (w.submitted_at ? " · 제출" : "") : "아직 없음" }),
             el("td", { text: w ? stamp(w.updated_at) : "—" }),
             el("td", {}, [w ? el("button", { class: "link-btn", type: "button", text: "작성지 보기", onclick: function () { openClient(p, w.id); } }) : null,
-              p.role === "advisor" ? null : el("button", { class: "link-btn", type: "button", text: "자료 지우기", onclick: function () { remove(p); } })])
+              p.role === "advisor" ? null : el("button", { class: "link-btn", type: "button", text: "자료 지우기", onclick: function () { remove(p, booked[String(p.phone || "").replace(/\D/g, "")] || 0); } })])
           ]);
         });
         return el("section", {}, [el("h1", { text: "고객 목록", style: "margin-bottom:16px" }), el("div", { class: "table-wrap" }, [el("table", { class: "clients" }, [
@@ -1255,8 +1255,15 @@
         holder.appendChild(viewWorksheet(rows[0], p, { readOnly: true, advisor: true, title: (p.display_name || "(이름 없음)") + " · 사전 작성지" }));
       }, function (e) { holder.appendChild(el("p", { class: "msg bad", text: e.message })); });
     }
-    function remove(p) {
-      ask((p.display_name || "이 고객") + "의 작성지 · 투자성향 · 동의 기록 · 후기를 모두 지웁니다. 되돌릴 수 없습니다. 지울까요?", "지우기").then(function (ok) { if (ok) rest("DELETE", "profiles?id=eq." + p.id).then(go, function (e) { tell(e.message); }); });
+    /* 고객 지우기: delete_client(012)가 로그인 기록(auth.users)째 지운다 → 고객 표가 전부 같이 지워진다. 상담 신청은 따로 남는다. */
+    function remove(p, nBooked) {
+      ask((p.display_name || "이 고객") + "의 로그인 기록 · 작성지 · 투자성향 · 동의 기록 · 후기 · 월급날 · 앱 알림을 모두 지웁니다. 되돌릴 수 없습니다."
+        + (nBooked ? "\n같은 번호의 상담 신청 " + nBooked + "건은 남습니다. 예약 관리에서 ‘신청 지우기’로 따로 지워 주세요." : "") + "\n지울까요?", "지우기").then(function (ok) {
+        if (ok) rest("POST", "rpc/delete_client", { p_id: p.id }).then(go, function (e) {
+          var why = { NOT_FOUND: "이미 지워진 고객입니다.", NOT_SELF: "내 계정은 지울 수 없습니다.", NOT_ADVISOR_TARGET: "담당자 계정은 지울 수 없습니다.", NOT_ADVISOR: "담당자만 지울 수 있습니다." }[e.message];
+          tell(why || e.message); go();
+        });
+      });
     }
     drawTabs(); go();
     show(tabs, holder);
