@@ -978,7 +978,8 @@
       } });
       return el("div", { class: "panel" }, [el("h2", { text: "앱 알림 시험" }),
         el("p", { class: "muted", text: "이 휴대폰을 앱 알림에 등록하고, 고객에게 가는 것과 같은 길로 시험 알림을 보냅니다. 아이폰은 홈 화면에 깐 돈깨비에서 눌러야 합니다." }),
-        st !== "ok" ? el("p", { class: "msg", text: PUSH_NOTE[st] }) : null, btn, out]);
+        st !== "ok" ? el("p", { class: "msg", text: PUSH_NOTE[st] }) : null, btn, out,
+        st === "ios-install" || st === "inapp" ? installGuide(true) : null]);   // ‘아래 안내대로’가 가리키는 설치 안내(2026-11-22 대표님: 안내가 없다)
     }
 
     /* ---------- 월급날 · 소개: 오늘 월급날인 고객 · 이번 달 도장 · 약속 적기 · 소개 표 ---------- */
