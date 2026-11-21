@@ -437,6 +437,7 @@
   }
 
   /* ---------- 화면: 상담 확인 · 동의 (계약 고객 · 문구 기준은 도구함 양식 14) ---------- */
+  // 항목을 바꾸면 도구함 양식 14(source/양식함/14_전자동의서.html)도 맞춰 달라고 자료 · 상담 부서에 알린다(2026-11-22 약속).
   var AGREE_VERSION = "contract-2026-11-20b";  // 2026-11-20: 월급날 관리 항목(월급날 날짜 · 다달이 확인한 결과 · 소개 주소의 코드)을 넣음 · b: 앱 알림 항목(알림 주소 · 기기 종류)을 넣음
   function agreementText() {
     return [
@@ -1048,7 +1049,7 @@
     /* ---------- 통계: 방문 · 머문 시간 · 단계별 전환 · 유입 경로 ---------- */
     var statDays = 7;
     function statsView() {
-      var VIEW_NAME = { home: "홈", check: "자가 점검", how: "진행 방식", cases: "상담 사례", faq: "자주 묻는 질문", apply: "상담 신청", privacy: "처리방침" };
+      var VIEW_NAME = { home: "홈", check: "돈독귀신 테스트", how: "진행 방식", cases: "상담 사례", faq: "자주 묻는 질문", apply: "상담 신청", privacy: "처리방침" };
       var SRC_NAME = { direct: "직접 들어옴 · 링크", naver: "네이버", google: "구글", kakao: "카카오 · 다음", instagram: "인스타그램", youtube: "유튜브", facebook: "페이스북", threads: "스레드", ig: "인스타그램(꼬리표)", th: "스레드(꼬리표)", yt: "유튜브(꼬리표)", blog: "블로그", card: "명함 · 인쇄물", sh: "공유 주소로 옴", img: "결과 그림으로 옴", pay: "월급날 알림", ad: "광고" };
       var DEV_NAME = { mobile: "휴대폰", tablet: "태블릿", desktop: "PC" };
       var to = KST_KEY.format(new Date()), from = KST_KEY.format(new Date(Date.now() - (statDays - 1) * 86400000));
@@ -1129,10 +1130,10 @@
         var cards = el("div", { class: "stat-cards" }, [
           ["방문자", t.visitors || 0, "서로 다른 사람(브라우저)"], ["방문 횟수", t.sessions || 0, "들어온 횟수"],
           ["화면 조회", t.views || 0, "메뉴를 본 횟수"], ["평균 머문 시간", dur(t.avg_ms), "한 번 들어와서"],
-          ["자가 점검 결과", t.result || 0, "결과 보기를 누른 방문"], ["상담 신청", s.bookings || 0, "실제로 들어온 예약"]
+          ["돈독귀신 테스트 결과", t.result || 0, "결과 보기를 누른 방문"], ["상담 신청", s.bookings || 0, "실제로 들어온 예약"]
         ].map(function (c) { return el("div", { class: "stat" }, [el("b", { text: String(c[1]) }), el("span", { text: c[0] }), el("small", { text: c[2] })]); }));
 
-        var steps = [["사이트 방문", t.sessions || 0], ["자가 점검 화면", t.check || 0], ["결과 보기", t.result || 0], ["상담 신청 화면", t.apply || 0], ["시간 고름", t.pick || 0], ["예약 완료", t.book || 0]];
+        var steps = [["사이트 방문", t.sessions || 0], ["돈독귀신 테스트 화면", t.check || 0], ["결과 보기", t.result || 0], ["상담 신청 화면", t.apply || 0], ["시간 고름", t.pick || 0], ["예약 완료", t.book || 0]];
         var funnel = table(["단계", "방문 수", "앞 단계 대비", "처음 대비"], steps.map(function (st, i) {
           return [st[0], bar(st[1], steps[0][1]), i ? pct(st[1], steps[i - 1][1]) : "—", i ? pct(st[1], steps[0][1]) : "100%"];
         }));
@@ -1298,7 +1299,7 @@
           b.memo ? el("dt", { text: "남긴 말" }) : null, b.memo ? el("dd", { text: b.memo }) : null,
           b.wish ? el("dt", { text: "원하는 때" }) : null, b.wish ? el("dd", { text: b.wish }) : null,
           el("dt", { text: "관심 주제" }), el("dd", { text: (b.topics || []).join(" · ") || "—" }),
-          b.check_result ? el("dt", { text: "자가 점검" }) : null, b.check_result ? el("dd", { text: b.check_result }) : null,
+          b.check_result ? el("dt", { text: "돈독귀신 테스트" }) : null, b.check_result ? el("dd", { text: b.check_result }) : null,
           el("dt", { text: "만난 경로" }), el("dd", { text: b.channel || "—" }),
           el("dt", { text: "신청한 때" }), el("dd", { text: stamp(b.created_at) }),
           el("dt", { text: "로그인 계정" }), el("dd", { text: account(b) })
