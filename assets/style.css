@@ -475,47 +475,37 @@ body.intro-on { overflow: hidden; }
 @keyframes sayShake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
 @media (prefers-reduced-motion: reduce) { .say.pop, .duel-cta.pop, .duel.t3 .say-bad.pop { animation: none; } }
 @media (max-width: 600px) { .say-face, .say-good .guide-face { width: 52px; height: 52px; } .duel.t3 .say-face { width: 60px; height: 60px; } .say-b p { font-size: 15px; line-height: 24px; } }
-/* 스토리 끝 장면의 돈깨비 한마디 */
-.intro-say { display: flex; align-items: center; gap: 12px; justify-content: center; text-align: left; }
-.intro-say p { font-size: 22px; line-height: 30px; font-weight: 700; color: #fff; }
-.intro-say p b { display: block; font-size: 12.5px; line-height: 18px; color: var(--hero-accent-strong); }
-.intro-end-t { font-size: 15px; line-height: 25px; font-weight: 400; color: rgba(255,255,255,.85); }
 
-/* 스토리: 화면에서 직접 만든 돈깨비 장면(자기소개 · 상황 · 앞으로 · 시작) */
-.intro-compose { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; background: #000; }
-.intro-compose[hidden] { display: none; }
-.ic-pic { position: relative; height: 100%; background-repeat: no-repeat; background-size: auto 112%; background-position: 62% 0; }
-.ic-pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 58%, #000 80%), linear-gradient(90deg, rgba(0,0,0,0) 70%, #000 100%); }
-.ic-box { padding: 0 6vw 0 2vw; max-width: 760px; display: grid; gap: 18px; text-align: left; }
-.ic-name { font-size: clamp(13px, 1.3vw, 18px); font-weight: 700; color: var(--hero-accent-strong); letter-spacing: .04em; }
-.ic-title { font-size: clamp(22px, 3vw, 44px); line-height: 1.3; color: #fff; font-weight: 700; }
-.ic-line { font-size: clamp(17px, 2.1vw, 32px); line-height: 1.5; color: #fff; font-weight: 500; padding: 14px 20px; border-radius: 4px 18px 18px 18px; background: rgba(255,255,255,.08); border: 1px solid rgba(201,162,74,.45); animation: icIn .6s ease-out backwards; }
-.ic-step b { display: inline-block; min-width: 3.2em; color: var(--hero-accent-strong); font-weight: 700; }
-.ic-shout { font-size: clamp(30px, 5vw, 76px); line-height: 1.2; font-weight: 700; color: var(--hero-accent-strong); animation: icIn .7s .3s cubic-bezier(.2,1.3,.4,1) backwards; }
-.ic-big { align-self: center; padding-bottom: 120px; }
-@keyframes icIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+/* 스토리: 그림 위에 얹는 대사(assets/intro.js layout) */
+.intro-talk { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.it-line { margin: 0; animation: icIn .5s ease-out backwards; }
+.it-who { display: inline-block; margin-right: .55em; font-size: .78em; font-weight: 700; color: var(--hero-accent-strong); letter-spacing: .02em; }
+.it-nar { color: #F3E9D2; }
+.it-em { color: var(--hero-accent-strong); font-weight: 700; }
+.it-cap { position: absolute; display: grid; gap: .25em; text-align: center; font-size: 17px; line-height: 1.5; font-weight: 600; color: #fff; padding: .45em .9em; border-radius: 6px; background: rgba(0,0,0,.62); text-shadow: 0 1px 2px rgba(0,0,0,.6); word-break: keep-all; }
+.it-below { background: transparent; padding: 0; font-size: 17px; line-height: 1.55; }
+.it-bubble { position: absolute; display: grid; place-items: center; text-align: center; overflow: hidden; color: #111; font-weight: 700; line-height: 1.3; word-break: keep-all; }
+.it-bubble .it-em { color: #8A6A1F; }
+.it-name { margin: 0; font-weight: 700; color: #111; }
+.it-side { position: absolute; display: grid; align-content: center; gap: .7em; overflow: hidden; color: #fff; font-weight: 600; line-height: 1.45; text-shadow: 0 1px 3px rgba(0,0,0,.75); word-break: keep-all; }
+.it-side .it-line { padding: .6em .9em; border-radius: 4px 16px 16px 16px; background: rgba(17,17,17,.6); border: 1px solid rgba(201,162,74,.45); }
+.it-side .it-nar { color: #fff; }
+.it-shout { font-size: 1.5em; line-height: 1.3; }
+.it-side .it-shout { background: none; border: 0; padding: .1em 0 0; }
+.it-mid { position: absolute; display: grid; align-content: center; justify-items: center; gap: .5em; text-align: center; color: #F3E9D2; font-weight: 600; line-height: 1.4; }
+@keyframes icIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .intro-end { background: transparent; border: 0; padding: 0; bottom: 64px; }
-.intro-patch { position: absolute; z-index: 2; margin: 0; display: grid; place-items: center; text-align: center; background: #F1E7D3; color: #111; font-weight: 700; line-height: 1.2; border-radius: 3px; pointer-events: none; }
-.intro-patch[hidden] { display: none; }
 body[data-story="lecture"] .intro-hint { bottom: 12px; opacity: .5; }
 body[data-story="lecture"] .intro-skip { opacity: .35; }
 body[data-story="lecture"] .intro-skip:hover { opacity: 1; }
-@media (max-aspect-ratio: 1/1) {
-  .intro-compose { grid-template-columns: 1fr; grid-template-rows: 40% 1fr; align-items: start; }
-  .ic-pic { background-size: auto 150%; background-position: 60% 8%; }
-  .ic-pic::after { background: linear-gradient(180deg, rgba(0,0,0,0) 62%, #000 96%); }
-  .ic-box { padding: 4px 22px 0; gap: 12px; }
-  .ic-line { padding: 12px 14px; }
-  .ic-big { padding-bottom: 0; text-align: center; justify-items: center; }
-  .intro-end { bottom: 70px; }
-}
-@media (prefers-reduced-motion: reduce) { .ic-line, .ic-shout { animation: none; } }
+@media (max-aspect-ratio: 1/1) { .intro-end { bottom: 70px; } }
+@media (prefers-reduced-motion: reduce) { .it-line { animation: none; } }
 
 /* 홈: 스토리 미리보기 칸(누르면 스토리가 재생된다 · 자동으로 틀지 않는다) */
 .story-card { display: grid; grid-template-columns: 240px 1fr; max-width: 760px; margin: 0 auto 56px; border-radius: var(--radius-lg); overflow: hidden; background: var(--hero-bg); color: var(--on-hero); text-decoration: none; text-align: left; box-shadow: var(--shadow); transition: transform .15s; }
 .story-card[hidden] { display: none; }
 .story-card:hover { transform: translateY(-2px); }
-.story-thumb { position: relative; min-height: 150px; background: #000 url("story/s08.jpg") 62% 30% / cover no-repeat; }
+.story-thumb { position: relative; min-height: 150px; background: #000 url("story/n12.jpg") 50% 40% / cover no-repeat; }
 .story-thumb::after { content: "▶"; position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(17,17,17,.72); border: 2px solid var(--hero-accent); color: var(--hero-accent-strong); display: grid; place-items: center; font-size: 20px; padding-left: 4px; }
 .story-txt { display: grid; gap: 6px; align-content: center; padding: 24px 28px; }
 .story-over { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; color: var(--hero-accent); }
@@ -526,13 +516,6 @@ body[data-story="lecture"] .intro-skip:hover { opacity: 1; }
   .story-thumb { min-height: 170px; }
   .story-txt { padding: 18px 20px 22px; }
   .story-txt strong { font-size: 18px; line-height: 27px; }
-}
-
-/* 스토리 끝 장면: 낮은 화면(작은 창 · 가로로 눕힌 휴대폰)에서도 세 줄이 다 들어가게 글자를 화면 높이에 맞춘다 */
-@media (min-aspect-ratio: 1/1) {
-  .ic-box { gap: min(18px, 2.4vh); }
-  .ic-title { font-size: clamp(18px, min(3vw, 5.4vh), 44px); }
-  .ic-line { font-size: clamp(14px, min(2.1vw, 3.8vh), 32px); padding: min(14px, 1.8vh) 20px; }
 }
 
 /* ‘내 안의 돈독귀신 테스트’ 결과. --g 는 결과로 나온 귀신의 색 */
