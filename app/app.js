@@ -1064,6 +1064,30 @@
           el("tbody", {}, rows.length ? rows.map(function (r) { return el("tr", {}, r.map(function (c) { return el("td", {}, [c instanceof Node ? c : String(c)]); })); })
             : [el("tr", {}, [el("td", { colspan: String(heads.length), text: "아직 기록이 없습니다." })])])])]);
       }
+      /* 이번 주 숫자 한 줄(docs/숫자.md 모양 · 2026-11-23 대표님 “만들어”): 월요일 ~ 오늘(서울)의 경로별 방문 · 테스트 완료 · 신청 · 새 로그인 계정 수.
+         매주 금요일 낮 12시 전에 눌러 홈페이지팀 대화에 붙여 넣는다. 이름 · 연락처는 들어가지 않는다. */
+      function weekBox() {
+        var out = el("p", { class: "msg", hidden: true });
+        var btn = el("button", { class: "btn btn-main", type: "button", text: "이번 주 숫자 복사", onclick: function () {
+          var p = to.split("-").map(Number), day = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+          var mon = new Date(day.getTime() - ((day.getUTCDay() + 6) % 7) * 86400000), monKey = mon.toISOString().slice(0, 10);
+          var thu = new Date(mon.getTime() + 3 * 86400000), jan1 = Date.UTC(thu.getUTCFullYear(), 0, 1);      // ISO 주 번호: 그 주 목요일이 속한 해의 몇째 주
+          var week = thu.getUTCFullYear() + "-W" + ("0" + (Math.floor((thu.getTime() - jan1) / 86400000 / 7) + 1)).slice(-2);
+          btn.disabled = true; out.hidden = true;
+          Promise.all([
+            rest("POST", "rpc/stats", { p_from: monKey, p_to: to }),
+            rest("GET", "profiles?select=id&role=eq.client&created_at=gte." + monKey + "T00:00:00%2B09:00")
+          ]).then(function (r) {
+            var st = r[0] || {}, by = {}, etc = 0;
+            (st.by_src || []).forEach(function (x) { if (["ig", "th", "yt", "blog"].indexOf(x.src) >= 0) by[x.src] = x.sessions; else etc += x.sessions; });
+            var line = week + "(" + monKey.slice(5) + " ~ " + to.slice(5) + ") | 방문 ig = " + (by.ig || 0) + " | th = " + (by.th || 0) + " | yt = " + (by.yt || 0) + " | blog = " + (by.blog || 0)
+              + " | 그 외 = " + etc + " | 테스트 완료 = " + ((st.total || {}).result || 0) + " | 상담 신청 = " + (st.bookings || 0) + " | 가입 = " + (r[1] || []).length
+              + " | 출처: 서버 통계(담당자 화면 ‘이번 주 숫자 복사’ · " + to + ")";
+            copyText(line, function () { out.textContent = "복사했습니다. 홈페이지팀 대화에 붙여 넣어 주세요. " + line; out.hidden = false; });
+          }, function (e) { out.textContent = e.message; out.hidden = false; }).then(function () { btn.disabled = false; });
+        } });
+        return el("div", { class: "wide" }, [btn, el("p", { class: "src", text: "월요일부터 오늘까지의 방문(꼬리표별) · 테스트 완료 · 상담 신청 · 새 로그인 계정 수를 한 줄로 복사합니다. 매주 금요일 낮 12시 전에 눌러 주세요." }), out]);
+      }
       function bar(v, max) { return el("div", { class: "stat-bar" }, [el("i", { style: "width:" + (max ? Math.max(2, Math.round(v / max * 100)) : 0) + "%" }), el("span", { text: String(v) })]); }
       return Promise.all([
         rest("POST", "rpc/stats", { p_from: from, p_to: to }),
@@ -1187,7 +1211,7 @@
 
         function sec(title, note, body) { return el("div", { class: "panel" }, [el("h2", { text: title }), note ? el("p", { class: "muted", text: note }) : null, body]); }
         return el("section", { style: "display:grid;gap:24px" }, [
-          el("h1", { text: "통계" }), range,
+          el("h1", { text: "통계" }), range, weekBox(),
           el("p", { class: "src", text: from + " ~ " + to + " · 이름 · 연락처 없이 횟수만 셉니다. 담당자로 로그인한 브라우저와 PC 확인용 주소는 세지 않습니다." }),
           cards,
           sec("단계별 전환", "방문한 사람이 어디까지 갔는지입니다. 숫자가 크게 줄어드는 단계가 손볼 곳입니다.", funnel),
