@@ -487,6 +487,8 @@ body.intro-on { overflow: hidden; }
 .it-bubble { position: absolute; display: grid; place-items: center; text-align: center; overflow: hidden; color: #111; font-weight: 700; line-height: 1.3; word-break: keep-all; }
 .it-bubble .it-em { color: #8A6A1F; }
 .it-name { margin: 0; font-weight: 700; color: #111; }
+.it-grow { overflow: visible; padding: .55em 1.05em; line-height: 1.35; color: var(--ink); background: var(--surface); border: 1.5px solid var(--ink); border-radius: 50%; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.it-grow .it-em { color: var(--accent); }
 .it-side { position: absolute; display: grid; align-content: center; gap: .7em; overflow: hidden; color: #fff; font-weight: 600; line-height: 1.45; text-shadow: 0 1px 3px rgba(0,0,0,.75); word-break: keep-all; }
 .it-side .it-line { padding: .6em .9em; border-radius: 4px 16px 16px 16px; background: rgba(17,17,17,.6); border: 1px solid rgba(201,162,74,.45); }
 .it-side .it-nar { color: #fff; }
