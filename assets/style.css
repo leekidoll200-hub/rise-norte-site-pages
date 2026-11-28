@@ -564,3 +564,16 @@ body[data-story="lecture"] .intro-skip:hover { opacity: 1; }
 .share-pill { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--accent); background: var(--surface); color: var(--accent); font: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer; }
 .share-pill:hover { background: var(--accent); color: #fff; }
 .share-pill svg { flex: none; }
+
+/* 대표 소개(명함 · #card) */
+.sec.me { padding-top: 48px; }
+.me-wrap { max-width: 560px; }
+.me-photo { display: block; width: 132px; height: 132px; margin: 0 auto var(--space-4); border-radius: 50%; object-fit: cover; background: var(--accent-tint); border: 3px solid var(--accent-line); }
+.me-name { margin: 0; }
+.me-role { margin: 6px 0 0; font-weight: 700; color: var(--accent); }
+.me-line { margin: var(--space-4) 0 0; font-size: 18px; line-height: 1.6; color: var(--ink); word-break: keep-all; }
+.me-line em { font-style: normal; color: var(--accent); font-weight: 700; }
+.me-do { margin-top: var(--space-5, 24px); text-align: left; }
+.me-fee { margin: var(--space-4) 0 0; font-size: 14px; color: var(--ink-muted); word-break: keep-all; }
+.me-actions { display: grid; gap: 10px; margin-top: var(--space-5, 24px); }
+.me-actions .btn { width: 100%; }
