@@ -652,6 +652,15 @@
      월급날 아침 08:30 에 앱 알림을 켠 기기로 자동 알림이 간다(2026-11-20 · 010_push.sql). 앱 알림이 없는 고객은 담당자가 카카오톡으로 직접 보낸다. */
   var PAY = window.RN_PAYDAY || null, payAgain = false;
   var GHOST_IMG = { dalkom: "../assets/ghost_dalkom.webp", jiltu: "../assets/ghost_jiltu.webp", buran: "../assets/ghost_buran.webp", tamyok: "../assets/ghost_tamyok.webp", dondok: "../assets/dondok.webp" };
+  /* 자리를 찾은 모습 · 도장 그림(scripts/build_seat.py 가 docs/자리_원본 에서 만든다 · 계획: docs/plan.md ‘자리 그림 8장’ 1 · 2단계).
+     그림이 안 뜨면 도장은 예전 글자 도장으로, 자리 그림은 그냥 숨긴다. */
+  var SEAT_IMG = { dalkom: "../assets/seat/seat_dalkom.webp", jiltu: "../assets/seat/seat_jiltu.webp", buran: "../assets/seat/seat_buran.webp", tamyok: "../assets/seat/seat_tamyok.webp" };
+  function seal(lg) {
+    var img = el("img", { class: "pay-mark" + (lg ? " pay-mark-lg" : ""), src: "../assets/seat/stamp_mark.webp", alt: "도장", onerror: function () {
+      if (img.parentNode) img.parentNode.replaceChild(el("span", { class: "pay-seal" + (lg ? " pay-seal-lg" : ""), text: "RN" }), img);
+    } });
+    return img;
+  }
   function seoulToday() { return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()); }   // 2026-11-20
   function loadCare(me) {
     return rest("GET", "care?client_id=eq." + me.id).then(function (rows) {
@@ -673,7 +682,7 @@
     for (var m = 1; m <= 12; m++) {
       var s = have[m], n = s ? ["dalkom", "jiltu", "buran", "tamyok"].filter(function (k) { return s.kept[k]; }).length : 0;
       cells.push(el("div", { class: "pay-cell" + (s ? " on" : ""), "aria-label": m + "월 " + (s ? "도장 받음 · 지킨 자리 " + n + "곳" : "아직") }, [
-        el("small", { text: m + "월" }), s ? el("span", { class: "pay-seal", text: "RN" }) : null, s ? el("small", { text: "★".repeat(n) || "·" }) : null]));
+        el("small", { text: m + "월" }), s ? seal(false) : null, s ? el("small", { text: "★".repeat(n) || "·" }) : null]));
     }
     return el("div", {}, [el("h2", { text: year + "년 도장판 · " + stamps.length + " / 12" }), el("div", { class: "pay-board" }, cells)]);
   }
@@ -734,11 +743,15 @@
           el("p", { class: "src", text: "주소에는 이름이나 연락처가 들어가지 않습니다." })]);
       }
 
+      function kkaebiPic() {
+        var pic = el("img", { class: "pay-kkaebi", src: "../assets/seat/stamp_kkaebi.webp", alt: "도장을 든 돈깨비", width: "960", height: "640", loading: "lazy", onerror: function () { pic.hidden = true; } });
+        return pic;
+      }
       if (mine && payAgain) { mine = null; }
       payAgain = false;
       if (mine) {
         var n = PAY.seats.filter(function (s) { return mine.kept[s.key]; }).length;
-        kids.push(el("div", { class: "pay-done" }, [el("span", { class: "pay-seal pay-seal-lg", text: "RN" }), el("p", { text: "이번 달 도장을 받았습니다 · 지킨 자리 " + n + "곳" })]),
+        kids.push(el("div", { class: "pay-done" }, [seal(true), el("p", { text: "이번 달 도장을 받았습니다 · 지킨 자리 " + n + "곳" })]), kkaebiPic(),
           guide(PAY.stamp(n)), monthlyBox(mon, care.situation), stampBoard(thisYear, year), shareBox(),
           el("button", { class: "link-btn", type: "button", text: "이번 달 확인을 다시 하기", onclick: function () { mine = null; reload(null, true); } }));
         return el("section", { class: "panel" }, kids);
@@ -746,12 +759,14 @@
 
       var kept = {}, err = el("p", { class: "msg bad", hidden: true });
       PAY.seats.forEach(function (s) {
-        var reply = el("p", { class: "pay-reply", hidden: true });
+        var replyText = el("p"), seatPic = el("img", { class: "pay-seat-pic", alt: s.ghost + "가 자리를 찾은 모습", hidden: true, onerror: function () { seatPic.hidden = true; } });
+        var reply = el("div", { class: "pay-reply", hidden: true }, [seatPic, replyText]);
         var yes = el("button", { type: "button", "aria-pressed": "false", text: s.yes }), no = el("button", { type: "button", "aria-pressed": "false", text: s.no });
         function pick(v) {
           kept[s.key] = v; yes.setAttribute("aria-pressed", String(v)); no.setAttribute("aria-pressed", String(!v));
           var twice = !v && prev && prev.kept && prev.kept[s.key] === false;
-          reply.textContent = v ? s.ghost + ": “" + s.kept + "”" : "돈깨비: “" + (twice ? PAY.twice : s.miss) + "”";
+          if (v && SEAT_IMG[s.key]) { seatPic.src = SEAT_IMG[s.key]; seatPic.hidden = false; } else seatPic.hidden = true;
+          replyText.textContent = v ? s.ghost + ": “" + s.kept + "”" : "돈깨비: “" + (twice ? PAY.twice : s.miss) + "”";
           reply.hidden = false; err.hidden = true;
         }
         yes.addEventListener("click", function () { pick(true); }); no.addEventListener("click", function () { pick(false); });
@@ -1093,10 +1108,24 @@
         rest("POST", "rpc/stats", { p_from: from, p_to: to }),
         rest("GET", "ad_costs?select=*&day=gte." + from + "&day=lte." + to + "&order=day.desc"),
         rest("GET", "lecture_logs?select=*&order=day.desc"),          // 손으로 적는 기록은 기간과 상관없이 전부
-        rest("GET", "mention_logs?select=*&order=day.desc")
+        rest("GET", "mention_logs?select=*&order=day.desc"),
+        rest("GET", "bookings?select=channel,status,created_at")      // 꼬리표별 신청 수(전체 기간) · 이름 · 연락처는 가져오지 않는다
       ]).then(function (res) {
         var s = res[0] || {}, costs = res[1] || [], lectures = res[2] || [], mentions = res[3] || [], t = s.total || {};
         var lecSurveys = lectures.reduce(function (a, l) { return a + l.surveys; }, 0), lecNamed = lectures.reduce(function (a, l) { return a + l.named; }, 0);
+
+        /* 꼬리표별 상담 신청(2026-11-28 강의 부서 요청): bookings.channel 의 [꼬리표]를 읽는다. [r:코드]는 소개 코드라 뺀다. */
+        var tagMap = {}, tagKeys = [];
+        (res[4] || []).forEach(function (b) {
+          var m = /\[([a-z0-9_.-]+)\]/.exec(b.channel || ""), k = m ? m[1] : "";
+          if (!tagMap[k]) { tagMap[k] = { all: 0, cancelled: 0, range: 0 }; tagKeys.push(k); }
+          var d = b.created_at ? KST_KEY.format(new Date(b.created_at)) : "";
+          tagMap[k].all++; if (b.status === "cancelled") tagMap[k].cancelled++; if (d >= from && d <= to) tagMap[k].range++;
+        });
+        tagKeys.sort(function (a, b) { return (a === "") - (b === "") || tagMap[b].all - tagMap[a].all || (a < b ? -1 : 1); });
+        var tagTable = table(["꼬리표", "신청(전체 기간)", "그중 취소", "이 기간(" + from.slice(5) + " ~ " + to.slice(5) + ")"], tagKeys.map(function (k) {
+          return [k ? (SRC_NAME[k] ? k + " · " + SRC_NAME[k] : k) : "꼬리표 없음", tagMap[k].all, tagMap[k].cancelled, tagMap[k].range];
+        }));
 
         function delBtn(path) { return el("button", { class: "link-btn", type: "button", text: "지우기", onclick: function () { ask("이 기록을 지울까요?", "지우기").then(function (ok) { if (ok) rest("DELETE", path).then(go, function (e) { tell(e.message); }); }); } }); }
         /* 강의 기록 적기 */
@@ -1227,6 +1256,7 @@
               ["먼저 캐릭터 이야기를 꺼낸 일 (전체 기간)", mentions.length + "번", "5번", mentions.length >= 5 ? "넘음" : "아직"],
               ["공유 주소 · 결과 그림으로 들어온 방문 (?s=sh · ?s=img)", String(s.shared_in || 0), "—", "—"]
             ])),
+          sec("꼬리표별 상담 신청", "신청할 때 ‘만난 경로’ 뒤에 붙어 저장된 꼬리표([lec-2701a] 등)로 센 수입니다. 전체 기간이고, 방문 통계를 막아 둔 휴대폰의 신청도 들어갑니다. 꼬리표 없이 들어온 신청은 ‘꼬리표 없음’입니다.", tagTable),
           lecBox, menBox,
           sec("경로별 테스트 결과", "강의 QR에 ?s=lec-코드 를 붙이면 그 강의의 귀신 분포가 여기에 따로 나옵니다.", table(["들어온 경로", "나온 결과", "횟수"], (s.who_by_src || []).map(function (w) {
             return [SRC_NAME[w.src] || w.src, GHOST_NAME[w.who] || w.who, w.c];

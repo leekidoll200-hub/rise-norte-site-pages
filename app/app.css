@@ -160,6 +160,13 @@ details.panel[open] > summary { margin-bottom: var(--space-4); }
 .pay-pick { margin-bottom: 0; }
 .pay-pick button { flex: 1; min-height: 46px; }
 .pay-reply { font-size: 15px; line-height: 24px; padding: 10px 12px; border-left: 4px solid var(--accent); background: var(--surface-raised); }
+.pay-reply { display: flex; gap: 12px; align-items: center; }
+.pay-reply p { flex: 1; min-width: 0; }
+.pay-seat-pic { flex: none; width: 96px; height: 96px; object-fit: contain; }
+.pay-seat-pic[hidden], .pay-kkaebi[hidden] { display: none; }
+.pay-mark { width: 44px; height: 44px; object-fit: contain; }
+.pay-mark-lg { flex: none; width: 84px; height: 84px; }
+.pay-kkaebi { display: block; width: 100%; height: auto; border-radius: var(--radius-md); }
 .pay-board { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px; }
 .pay-cell { display: grid; justify-items: center; align-content: start; gap: 2px; min-height: 84px; padding: 6px 2px; border: 1px dashed var(--line); border-radius: var(--radius-md); font-size: 12px; color: var(--ink-muted); }
 .pay-cell.on { border-style: solid; border-color: #B3261E; }
