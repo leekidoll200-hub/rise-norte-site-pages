@@ -1,6 +1,6 @@
 {
-  "name": "라이즈노르테 돈깨비",
-  "short_name": "돈깨비",
+  "name": "라이즈노르테 돈까비",
+  "short_name": "돈까비",
   "description": "라이즈노르테 상담 고객의 월급날 도장판과 자산관리 화면",
   "lang": "ko",
   "start_url": "../app/index.html?s=app",

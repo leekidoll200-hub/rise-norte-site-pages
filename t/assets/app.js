@@ -4,6 +4,15 @@
   var CASES = window.RN_CASES || [];
 
   function $(id) { return document.getElementById(id); }
+
+  /* 상담료: config.js 의 fees 한 곳에서 읽어 data-fee 자리에 넣는다(값이 바뀌면 config.js만 고친다). */
+  (function () {
+    var fees = CONFIG.fees || {};
+    Array.prototype.forEach.call(document.querySelectorAll("[data-fee]"), function (n) {
+      var v = fees[n.getAttribute("data-fee")];
+      if (v) n.textContent = v;
+    });
+  })();
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -145,18 +154,18 @@
   });
   route(true);
 
-  /* ---------- 길잡이 돈깨비의 말풍선 ---------- */
+  /* ---------- 길잡이 돈까비의 말풍선 ---------- */
   function guide(text) {
     var box = el("div", "guide"), face = el("span", "guide-face"), say = el("div", "guide-say");
     face.setAttribute("aria-hidden", "true");
-    say.appendChild(el("b", null, "돈깨비")); say.appendChild(el("p", null, text));
+    say.appendChild(el("b", null, "돈까비")); say.appendChild(el("p", null, text));
     box.appendChild(face); box.appendChild(say);
     return box;
   }
 
   /* ---------- 1분 자가 점검 = ‘내 안의 돈독귀신 테스트’ ----------
      설계: rise-norte-character/docs/테스트_설계.md. 열두 문항은 네 귀신에 세 개씩 붙어 있다(문항의 data-g).
-     어느 귀신의 문항을 많이 눌렀는지로 결과를 낸다. 넷 모두 2개 이상이면 돈독귀신, 하나도 없으면 돈깨비만.
+     어느 귀신의 문항을 많이 눌렀는지로 결과를 낸다. 넷 모두 2개 이상이면 돈독귀신, 하나도 없으면 돈까비만.
      귀신은 겁주는 존재가 아니라 누구에게나 있는 것이고, 자리를 정해 주면 얌전해진다는 것이 결론이다.
      수익 약속 · 지어낸 숫자 · 손실 협박은 넣지 않는다. */
   /* 주소 꼬리표(?s=ig · lec-코드 · sh …)를 이 방문 동안 기억한다. 상담 신청의 ‘만난 경로’에 같이 붙인다. */
@@ -300,7 +309,7 @@
     box.className = "ghost-result" + (force || r.key !== lastKey ? " pop" : "");
     if (r.key === "none") {
       box.style.setProperty("--g", "#8A6A1F");
-      box.appendChild(bubble("say-good", "guide-face", null, "돈깨비", ["어이쿠, 귀신들이 다 제자리에 앉아 있네! 자리가 흐트러지지 않았는지만 가끔 같이 보자."]));
+      box.appendChild(bubble("say-good", "guide-face", null, "돈까비", ["어이쿠, 귀신들이 다 제자리에 앉아 있네! 자리가 흐트러지지 않았는지만 가끔 같이 보자."]));
     } else {
       var g = GHOSTS[r.key];
       box.style.setProperty("--g", g.color);
@@ -326,7 +335,7 @@
       });
       box.appendChild(bars);
       if (r.also.length) box.appendChild(el("p", "gr-also", "옆에 " + r.also.map(function (k) { return GHOSTS[k].name; }).join(" · ") + "도 와 있습니다."));
-      box.appendChild(bubble("say-good", "guide-face", null, "돈깨비", [g.tame, g.seat]));
+      box.appendChild(bubble("say-good", "guide-face", null, "돈까비", [g.tame, g.seat]));
     }
     box.appendChild(el("p", "gr-note", "자리를 정하는 일은 혼자 하면 미루기 쉽습니다. 순서부터 같이 잡아 봐요."));
     var acts = el("div", "gr-acts");

@@ -386,7 +386,7 @@ body[data-view="apply"] .float-cta { display: none; }
   .acct-out { font-size: 12px; padding: 5px 7px; }
 }
 
-/* 돈깨비 이야기(첫 화면 애니메이션). 이 화면만 어둡다 — 이야기가 끝나면 흰 사이트가 나온다. */
+/* 돈까비 이야기(첫 화면 애니메이션). 이 화면만 어둡다 — 이야기가 끝나면 흰 사이트가 나온다. */
 body.intro-on { overflow: hidden; }
 .intro { position: fixed; inset: 0; z-index: 1000; background: #000; color: #fff; overflow: hidden; opacity: 1; transition: opacity .5s; }
 .intro.out { opacity: 0; pointer-events: none; }
@@ -422,7 +422,7 @@ body.intro-on { overflow: hidden; }
 .ask-row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 10px; flex-wrap: wrap; }
 .ask-row .btn { min-width: 96px; }
 
-/* 길잡이 돈깨비: 얼굴 + 말풍선 */
+/* 길잡이 돈까비: 얼굴 + 말풍선 */
 .guide { display: flex; gap: 12px; align-items: flex-start; text-align: left; max-width: 560px; margin: 28px auto 0; }
 .guide-left { margin-left: 0; margin-top: 4px; }
 .guide-face { flex: none; width: 56px; height: 56px; border-radius: 50%; background: #111 url("donkkaebi.webp") center / cover no-repeat; border: 2px solid var(--hero-accent); box-shadow: var(--shadow-sm); }
@@ -445,7 +445,7 @@ body.intro-on { overflow: hidden; }
   .top-in:has(.acct-name) .nav-cta { display: none; }
 }
 
-/* 1분 자가 점검: 결과 보기 · 돈독귀신과 돈깨비의 말풍선 */
+/* 1분 자가 점검: 결과 보기 · 돈독귀신과 돈까비의 말풍선 */
 .check-go { margin-top: 28px; display: grid; gap: 12px; justify-items: center; }
 .check-count { font-weight: 700; color: var(--accent); }
 .duel { margin: 32px auto 0; max-width: 620px; display: grid; gap: 14px; text-align: left; }

@@ -101,10 +101,10 @@
   }
   function tell(message) { return ask(message, "확인", true); }
 
-  /* 길잡이 돈깨비의 말풍선 */
+  /* 길잡이 돈까비의 말풍선 */
   function guide(text) {
     return el("div", { class: "guide guide-left" }, [el("span", { class: "guide-face", "aria-hidden": "true" }),
-      el("div", { class: "guide-say" }, [el("b", { text: "돈깨비" }), el("p", { text: text })])]);
+      el("div", { class: "guide-say" }, [el("b", { text: "돈까비" }), el("p", { text: text })])]);
   }
 
   /* ---------- 데이터 ---------- */
@@ -569,8 +569,8 @@
     if (isInstalled()) return full ? el("p", { class: "msg", text: "홈 화면에 깔려 있습니다. 지금 앱으로 열어 보고 계십니다." }) : null;
     var ua = navigator.userAgent || "", ios = /iPhone|iPad|iPod/.test(ua), inApp = /KAKAOTALK|NAVER\(inapp|Instagram|FBAN|FBAV|Line\//i.test(ua);
     var steps = inApp ? ["지금은 다른 앱 안에서 열린 화면이라 깔 수 없습니다.", ios ? "오른쪽 아래 ‘…’ 또는 공유 단추에서 ‘Safari로 열기’를 누른 뒤 다시 해 보세요." : "오른쪽 위 ‘⋮’에서 ‘다른 브라우저로 열기’를 누른 뒤 다시 해 보세요."]
-      : ios ? ["사파리 아래쪽 가운데의 공유 단추(네모에서 화살표가 올라가는 그림)를 누릅니다.", "아래로 내려 ‘홈 화면에 추가’를 누릅니다.", "오른쪽 위 ‘추가’를 누르면 홈 화면에 돈깨비가 생깁니다."]
-      : ["오른쪽 위 ‘⋮’를 누릅니다.", "‘홈 화면에 추가’ 또는 ‘앱 설치’를 누릅니다.", "‘설치’를 누르면 홈 화면에 돈깨비가 생깁니다."];
+      : ios ? ["사파리 아래쪽 가운데의 공유 단추(네모에서 화살표가 올라가는 그림)를 누릅니다.", "아래로 내려 ‘홈 화면에 추가’를 누릅니다.", "오른쪽 위 ‘추가’를 누르면 홈 화면에 돈까비가 생깁니다."]
+      : ["오른쪽 위 ‘⋮’를 누릅니다.", "‘홈 화면에 추가’ 또는 ‘앱 설치’를 누릅니다.", "‘설치’를 누르면 홈 화면에 돈까비가 생깁니다."];
     var kids = [guide("나를 홈 화면에 꺼내 두자구! 그러면 월급날에 바로 만날 수 있어."),
       el("ol", { class: "install-steps" }, steps.map(function (t) { return el("li", { text: t }); }))];
     if (installEvt && !inApp) kids.push(el("button", { class: "btn btn-main btn-wide", type: "button", text: "홈 화면에 깔기", onclick: function () {
@@ -580,7 +580,7 @@
       try { sessionStorage.setItem("rn_install_later", "1"); } catch (e) { /* 넘어간다 */ }
       box.hidden = true;
     } }));
-    var box = el("div", { class: "panel install-box" }, [el("h2", { text: "홈 화면에 돈깨비 꺼내 두기" })].concat(kids));
+    var box = el("div", { class: "panel install-box" }, [el("h2", { text: "홈 화면에 돈까비 꺼내 두기" })].concat(kids));
     return box;
   }
 
@@ -605,10 +605,10 @@
   }
   var PUSH_NOTE = {
     "inapp": "지금은 카카오톡 같은 앱 안에서 열린 화면이라 앱 알림을 켤 수 없습니다. 사파리나 크롬으로 열어 주세요. 그 전까지는 담당 자산관리사가 카카오톡으로 보내 드립니다.",
-    "ios-install": "아이폰은 홈 화면에 깐 돈깨비 앱에서만 알림을 받을 수 있습니다. 아래 안내대로 먼저 깐 뒤, 홈 화면의 돈깨비에서 다시 저장해 주세요. 그 전까지는 담당 자산관리사가 카카오톡으로 보내 드립니다.",
+    "ios-install": "아이폰은 홈 화면에 깐 돈까비 앱에서만 알림을 받을 수 있습니다. 아래 안내대로 먼저 깐 뒤, 홈 화면의 돈까비에서 다시 저장해 주세요. 그 전까지는 담당 자산관리사가 카카오톡으로 보내 드립니다.",
     "unsupported": "이 브라우저는 앱 알림을 받을 수 없습니다. 켜 두면 담당 자산관리사가 카카오톡으로 보내 드립니다.",
     "nokey": "앱 알림 설정이 아직 끝나지 않았습니다. 켜 두면 담당 자산관리사가 카카오톡으로 보내 드립니다.",
-    "denied": "이 휴대폰에서 돈깨비 알림을 막아 두셨습니다. 휴대폰 설정 → 알림에서 돈깨비(또는 쓰는 브라우저)를 허용한 뒤 다시 저장해 주세요. 그 전까지는 담당 자산관리사가 카카오톡으로 보내 드립니다."
+    "denied": "이 휴대폰에서 돈까비 알림을 막아 두셨습니다. 휴대폰 설정 → 알림에서 돈까비(또는 쓰는 브라우저)를 허용한 뒤 다시 저장해 주세요. 그 전까지는 담당 자산관리사가 카카오톡으로 보내 드립니다."
   };
   function b64urlBytes(s) {
     var b = atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), out = new Uint8Array(b.length);
@@ -730,7 +730,7 @@
         var url = new URL("../index.html", location.href); url.search = "?r=" + care.ref_code; url.hash = "#check";
         return el("div", { class: "pay-share" }, [
           guide(PAY.friend),
-          el("button", { class: "btn btn-main btn-wide", type: "button", text: "돈깨비를 친구에게 보내기", onclick: function () {
+          el("button", { class: "btn btn-main btn-wide", type: "button", text: "돈까비를 친구에게 보내기", onclick: function () {
             var text = "내 안의 돈독귀신 테스트래. 너는 어떤 귀신이 나와? " + url.href;
             var kakao = window.RN_KAKAO_SHARE ? window.RN_KAKAO_SHARE({ title: "내 안의 돈독귀신 테스트", text: "내 안의 돈독귀신 테스트래. 너는 어떤 귀신이 나와?", url: url.href,
               image: new URL("../assets/icons/icon_512.png", location.href).href }) : Promise.resolve(false);
@@ -744,7 +744,7 @@
       }
 
       function kkaebiPic() {
-        var pic = el("img", { class: "pay-kkaebi", src: "../assets/seat/stamp_kkaebi.webp", alt: "도장을 든 돈깨비", width: "960", height: "640", loading: "lazy", onerror: function () { pic.hidden = true; } });
+        var pic = el("img", { class: "pay-kkaebi", src: "../assets/seat/stamp_kkaebi.webp", alt: "도장을 든 돈까비", width: "960", height: "640", loading: "lazy", onerror: function () { pic.hidden = true; } });
         return pic;
       }
       if (mine && payAgain) { mine = null; }
@@ -766,7 +766,7 @@
           kept[s.key] = v; yes.setAttribute("aria-pressed", String(v)); no.setAttribute("aria-pressed", String(!v));
           var twice = !v && prev && prev.kept && prev.kept[s.key] === false;
           if (v && SEAT_IMG[s.key]) { seatPic.src = SEAT_IMG[s.key]; seatPic.hidden = false; } else seatPic.hidden = true;
-          replyText.textContent = v ? s.ghost + ": “" + s.kept + "”" : "돈깨비: “" + (twice ? PAY.twice : s.miss) + "”";
+          replyText.textContent = v ? s.ghost + ": “" + s.kept + "”" : "돈까비: “" + (twice ? PAY.twice : s.miss) + "”";
           reply.hidden = false; err.hidden = true;
         }
         yes.addEventListener("click", function () { pick(true); }); no.addEventListener("click", function () { pick(false); });
@@ -814,7 +814,7 @@
           .then(function () { return !wantOn ? pushTurnOff().then(function () { return "off"; }) : perm ? pushTurnOn(perm) : st; })
           .then(function (r) {
             reload(r === "off" ? "설정을 저장했습니다."
-              : r === "on" ? "설정을 저장했습니다. 월급날 아침 8시 30분에 이 휴대폰으로 돈깨비 알림이 갑니다."
+              : r === "on" ? "설정을 저장했습니다. 월급날 아침 8시 30분에 이 휴대폰으로 돈까비 알림이 갑니다."
               : r === "denied" ? "설정을 저장했습니다. 알림을 허용하지 않으셔서, 월급날 안내는 담당 자산관리사가 카카오톡으로 보내 드립니다."
               : r === "fail" ? "설정은 저장했지만 이 휴대폰을 앱 알림에 등록하지 못했습니다. 잠시 뒤 다시 저장해 주세요. 그 전까지는 카카오톡으로 보내 드립니다."
               : "설정을 저장했습니다. " + (PUSH_NOTE[r] || ""));
@@ -824,7 +824,7 @@
         el("h1", { text: "설정" }),
         el("div", { class: "wide" }, [el("label", { text: "월급날" }), day]),
         el("label", { class: "agree" }, [on, el("span", { text: "월급날 아침에 도장판 안내 받기" })]),
-        el("p", { class: "src", text: "켜 두면 월급날 아침 8시 30분에 이 휴대폰으로 돈깨비 알림이 갑니다. 처음 켤 때 휴대폰이 알림을 허용할지 묻습니다. ‘허용’을 눌러 주세요. 앱 알림을 받을 수 없는 휴대폰이면 담당 자산관리사가 카카오톡으로 보내 드립니다. 안내만 보내고 광고는 보내지 않습니다. 언제든 여기서 끌 수 있고, 끄면 이 휴대폰의 알림 등록도 지웁니다."
+        el("p", { class: "src", text: "켜 두면 월급날 아침 8시 30분에 이 휴대폰으로 돈까비 알림이 갑니다. 처음 켤 때 휴대폰이 알림을 허용할지 묻습니다. ‘허용’을 눌러 주세요. 앱 알림을 받을 수 없는 휴대폰이면 담당 자산관리사가 카카오톡으로 보내 드립니다. 안내만 보내고 광고는 보내지 않습니다. 언제든 여기서 끌 수 있고, 끄면 이 휴대폰의 알림 등록도 지웁니다."
           + (care.notify_at ? " 마지막으로 바꾼 때: " + stamp(care.notify_at) : "") }),
         st !== "ok" ? el("p", { class: "msg", text: PUSH_NOTE[st] }) : devLine,
         err, btn,
@@ -993,7 +993,7 @@
         }, function (e) { out.textContent = e.message; }).then(function () { out.hidden = false; btn.disabled = false; });
       } });
       return el("div", { class: "panel" }, [el("h2", { text: "앱 알림 시험" }),
-        el("p", { class: "muted", text: "이 휴대폰을 앱 알림에 등록하고, 고객에게 가는 것과 같은 길로 시험 알림을 보냅니다. 아이폰은 홈 화면에 깐 돈깨비에서 눌러야 합니다." }),
+        el("p", { class: "muted", text: "이 휴대폰을 앱 알림에 등록하고, 고객에게 가는 것과 같은 길로 시험 알림을 보냅니다. 아이폰은 홈 화면에 깐 돈까비에서 눌러야 합니다." }),
         st !== "ok" ? el("p", { class: "msg", text: PUSH_NOTE[st] }) : null, btn, out,
         st === "ios-install" || st === "inapp" ? installGuide(true) : null]);   // ‘아래 안내대로’가 가리키는 설치 안내(2026-11-22 대표님: 안내가 없다)
     }
@@ -1069,7 +1069,7 @@
       var DEV_NAME = { mobile: "휴대폰", tablet: "태블릿", desktop: "PC" };
       var to = KST_KEY.format(new Date()), from = KST_KEY.format(new Date(Date.now() - (statDays - 1) * 86400000));
       function dur(ms) { ms = Number(ms) || 0; var s = Math.round(ms / 1000); return s < 60 ? s + "초" : Math.floor(s / 60) + "분 " + (s % 60) + "초"; }
-      var GHOST_NAME = { dalkom: "달콤귀", jiltu: "질투귀", buran: "불안귀", tamyok: "탐욕귀", dondok: "돈독귀신(넷 다)", none: "돈깨비만(해당 없음)" };
+      var GHOST_NAME = { dalkom: "달콤귀", jiltu: "질투귀", buran: "불안귀", tamyok: "탐욕귀", dondok: "돈독귀신(넷 다)", none: "돈까비만(해당 없음)" };
       function crit(a, b, line) { return !b ? "—" : a / b >= line ? "넘음" : "아직"; }
       function pct(a, b) { return b ? (Math.round(a / b * 1000) / 10) + "%" : "—"; }
       function won(v) { return v == null || !isFinite(v) ? "—" : Math.round(v).toLocaleString("ko-KR") + "원"; }
@@ -1262,7 +1262,7 @@
             return [SRC_NAME[w.src] || w.src, GHOST_NAME[w.who] || w.who, w.c];
           }))),
           sec("돈독귀신 테스트", "테스트를 시작한 방문 " + (s.check_start || 0) + " · 결과까지 본 방문 " + (t.result || 0) + " (" + pct(t.result || 0, s.check_start || 0) + ")", table(["나온 결과", "횟수"], (s.check_who || []).map(function (w) {
-            var NAME = { dalkom: "달콤귀", jiltu: "질투귀", buran: "불안귀", tamyok: "탐욕귀", dondok: "돈독귀신(넷 다)", none: "돈깨비만(해당 없음)" };
+            var NAME = { dalkom: "달콤귀", jiltu: "질투귀", buran: "불안귀", tamyok: "탐욕귀", dondok: "돈독귀신(넷 다)", none: "돈까비만(해당 없음)" };
             return [NAME[w.who] || w.who, w.c];
           }))),
           sec("테스트에서 고른 개수", null, checks),
