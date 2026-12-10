@@ -184,7 +184,7 @@
       var from = el("p", "check-from", "테스트를 보내 준 분은 " + GN[g0] + "가 나왔습니다. 나는 어떤 귀신일까요?");
       $("checkForm").parentNode.insertBefore(from, $("checkForm"));
     }
-    var chSel = $("f-ch"), CH = /^(ig|th)$/.test(TAG) ? "인스타그램 · 스레드" : /^(yt|blog)$/.test(TAG) ? "유튜브 · 블로그" : /^lec/.test(TAG) ? "법인 강의" : /^(sh|img)$/.test(TAG) || REF ? "소개" : "";
+    var chSel = $("f-ch"), CH = /^(ig|th)(-|$)/.test(TAG) ? "인스타그램 · 스레드" : /^(yt|blog)(-|$)/.test(TAG) ? "유튜브 · 블로그" : /^lec/.test(TAG) ? "법인 강의" : /^(sh|img)$/.test(TAG) || REF ? "소개" : "";
     if (CH && chSel && !chSel.value) chSel.value = CH;
   } catch (e) { /* 저장 칸을 못 써도 넘어간다 */ }
   var checkForm = $("checkForm");

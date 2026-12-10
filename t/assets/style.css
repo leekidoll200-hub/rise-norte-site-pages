@@ -78,6 +78,14 @@ em { font-style: normal; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* 알림 띠 · 머리 */
+/* 앱 안 브라우저 안내 띠(assets/inapp.js) */
+.inapp { background: var(--surface); color: var(--ink); border-bottom: 2px solid var(--ink); padding: 12px var(--space-4); font-size: 14px; line-height: 21px; }
+.inapp-t { max-width: 680px; margin: 0 auto; font-weight: 600; }
+.inapp-row { max-width: 680px; margin: 8px auto 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.inapp-btn { font: inherit; font-size: 14px; font-weight: 700; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--surface); text-decoration: none; cursor: pointer; }
+.inapp-line { background: transparent; color: var(--ink); }
+.inapp-x { font: inherit; font-size: 13px; margin-left: auto; padding: 6px 10px; border: 0; background: transparent; color: var(--ink-muted); text-decoration: underline; cursor: pointer; }
+.inapp-tip { max-width: 680px; margin: 8px auto 0; font-size: 13px; color: var(--ink-muted); overflow-wrap: anywhere; }
 .notice-bar { background: var(--hero-bg); color: var(--hero-accent-strong); text-align: center; font-size: 13px; line-height: 20px; padding: 8px var(--space-4); border-bottom: 1px solid var(--hero-line); }
 .top { position: sticky; top: 0; z-index: 20; background: var(--hero-bg); color: var(--on-hero); }
 .top-in { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 64px; }
