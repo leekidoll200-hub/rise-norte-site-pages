@@ -115,12 +115,23 @@
   /* ---------- 메뉴: 누른 메뉴의 화면만 보여 준다 ----------
      주소 뒤의 #이름으로 화면을 고른다(뒤로 가기가 되고, 그 화면의 주소를 그대로 보낼 수 있다).
      자바스크립트가 꺼져 있으면 모든 구역이 한 페이지로 이어져 보인다. */
-  var VIEW_OF = { home: "home", quick: "home", check: "check", how: "how", why: "how", cases: "cases", faq: "faq", apply: "apply", privacy: "privacy", card: "card" };
+  var VIEW_OF = { home: "home", quick: "home", check: "check", how: "how", why: "how", fee: "how", cases: "cases", faq: "faq", apply: "apply", privacy: "privacy", card: "card" };
   var TITLES = { home: "재무설계 상담", check: "1분 돈독귀신 테스트", how: "진행 방식", cases: "상담 사례", faq: "자주 묻는 질문", apply: "상담 신청", privacy: "개인정보 처리방침", card: "대표 소개" };
+  Object.assign(VIEW_OF,{read:"read",company:"company",lecture:"lecture",example:"example",about:"card",service:"how",book:"apply",ready:"apply",test:"check",result:"check",classic:"home"});
+  Object.assign(TITLES,{read:"월급날 읽을거리",company:"기업 교육",lecture:"교육 문의 준비",example:"계획 한 장"});
   var views = document.querySelectorAll("[data-view]");
   function route(first) {
     var id = (location.hash || "#home").slice(1);
-    var view = VIEW_OF[id] || "home";
+    if (["lab","funds","special","story","story2","hill","tools","shock","cast","photo"].includes(id)) {
+      location.replace("assets/money/index.html#"+(["lab","funds"].includes(id)?"special":id)); return;
+    }
+    var view = Object.prototype.hasOwnProperty.call(VIEW_OF,id) ? VIEW_OF[id] : "home";
+    if(id==="classic") {
+      setTimeout(function(){
+        var replay=document.querySelector(".story-card[data-intro-replay]");
+        if(replay && !replay.hidden) {history.replaceState(null,"","#home");replay.click();}
+      },0);
+    }
     Array.prototype.forEach.call(views, function (sec) {
       var v = sec.getAttribute("data-view");
       sec.hidden = !(v === view || (v === "not-apply" && view !== "apply"));
@@ -132,7 +143,7 @@
     document.body.setAttribute("data-view", view);   // 신청 화면에서는 오른쪽 아래 신청 버튼을 숨긴다(style.css)
     var target = id !== view ? document.getElementById(id) : null;      // #why 처럼 화면 안의 자리
     // 다른 화면으로 넘어가면 항상 맨 위에서 시작한다(부드럽게 이동하지 않고 바로).
-    if (target && !first) target.scrollIntoView({ behavior: "auto", block: "start" }); else toTop();
+    if (target) requestAnimationFrame(function(){target.scrollIntoView({behavior:"instant",block:"start"});}); else toTop();
     var cur = document.querySelector('.nav [aria-current="page"]');
     if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: "nearest", inline: "center" });
   }
@@ -147,7 +158,7 @@
     var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
     if (!a || a.hasAttribute("data-intro-replay")) return;
     var id = a.getAttribute("href").slice(1) || "home";
-    if (!VIEW_OF[id]) return;
+    if (!Object.prototype.hasOwnProperty.call(VIEW_OF,id)) return;
     e.preventDefault();
     if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
     route(false);
@@ -247,19 +258,19 @@
   var checked = [];
   var CHECK_TOTAL = checkForm.querySelectorAll("input").length;
   var GHOSTS = {
-    dalkom: { name: "달콤귀", nick: "오늘을 즐길 줄 아는 사람", color: "#D9488F", img: "assets/ghost_dalkom.webp",
+    dalkom: { name: "달콤귀", nick: "오늘을 즐길 줄 아는 사람", color: "#EF337F", img: "assets/ghost_dalkom.webp",
       say: "오늘 고생했잖아. 이 정도는 괜찮아, 응?",
       tame: "즐기는 돈에 ‘한 달에 여기까지’ 금을 긋자. 그 안에서는 마음껏 쓰는 거야!",
       seat: "자리를 찾으면 달콤귀는 기쁨 담당이 돼. 정해 둔 만큼은 마음 편히 즐기게 해 줘." },
-    jiltu: { name: "질투귀", nick: "지고는 못 사는 사람", color: "#3567D6", img: "assets/ghost_jiltu.webp",
+    jiltu: { name: "질투귀", nick: "지고는 못 사는 사람", color: "#3B47B0", img: "assets/ghost_jiltu.webp",
       say: "쟤는 벌써 저만큼 갔대. 너만 그대로래.",
       tame: "남 말고 네 목표를 적어 보자. 무엇을 위해, 언제까지. 그럼 저 녀석도 견줄 데가 생겨.",
       seat: "자리를 찾으면 질투귀는 기록 담당이 돼. 남의 소식 대신 ‘지난달보다 얼마나 왔는지’를 물어 와." },
-    buran: { name: "불안귀", nick: "돌다리도 두들겨 보는 사람", color: "#2A9A5C", img: "assets/ghost_buran.webp",
+    buran: { name: "불안귀", nick: "돌다리도 두들겨 보는 사람", color: "#297955", img: "assets/ghost_buran.webp",
       say: "근데… 잘못되면 어쩌지? 조금만 더 알아보고 하자…",
       tame: "만일을 위한 돈부터 따로 떼어 두자. 기댈 데가 있으면 저 녀석도 덜 떨어.",
       seat: "자리를 찾으면 불안귀는 경보 담당이 돼. 아무 때나 울지 않고 정말 살펴볼 일이 있을 때만 알려 줘." },
-    tamyok: { name: "탐욕귀", nick: "크게 그리는 사람", color: "#CF3434", img: "assets/ghost_tamyok.webp",
+    tamyok: { name: "탐욕귀", nick: "크게 그리는 사람", color: "#CB2E3A", img: "assets/ghost_tamyok.webp",
       say: "조금씩 해서 언제 모아? 한 번에 가자!",
       tame: "불리는 돈에는 ‘언제 쓸 돈인지’와 ‘여기까지만’을 먼저 적자. 급한 성미는 그 안에서만 부리는 거야.",
       seat: "자리를 찾으면 탐욕귀는 성장 담당이 돼. 급한 성미가 오래 버티는 끈기로 바뀌어." },
@@ -308,7 +319,7 @@
     box.textContent = "";
     box.className = "ghost-result" + (force || r.key !== lastKey ? " pop" : "");
     if (r.key === "none") {
-      box.style.setProperty("--g", "#8A6A1F");
+      box.style.setProperty("--g", "#C8482D");
       box.appendChild(bubble("say-good", "guide-face", null, "돈까비", ["어이쿠, 귀신들이 다 제자리에 앉아 있네! 자리가 흐트러지지 않았는지만 가끔 같이 보자."]));
     } else {
       var g = GHOSTS[r.key];
