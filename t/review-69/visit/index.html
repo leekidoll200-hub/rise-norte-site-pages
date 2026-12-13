@@ -1,7 +1,7 @@
 <!doctype html><html lang="ko"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RYvDcShrIR+Sd4f9Xxi8vi9+9uAOzXYneDaOBnnwabQ=' blob:; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-+diPOgsfhf6thFReltLD4HVXOZ8HMcACJupqFB/UcjA=' blob:; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
 <title>라이즈노르테 · 검토 전용</title><link rel="icon" href="data:,">
 </head><body data-view69="visit"><main style="font:17px/1.6 system-ui;color:#1b1d23;margin:14vh auto;padding:22px;max-width:470px;word-break:keep-all"><strong>RISE NORTE　/　검토 전용</strong><p id="status" role="status">검토판을 여는 중입니다.</p><noscript>Safari에서 자바스크립트를 허용하고 다시 여세요.</noscript></main><script>(async()=>{
  const note=document.getElementById('status');
@@ -14,7 +14,7 @@
  try{
   const bytes=Uint8Array.from(atob(secret.replace(/-/g,'+').replace(/_/g,'/')+'='),x=>x.charCodeAt(0));
   const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
-  const resp=await fetch('/rise-norte-site-pages/t/review-69/'+mode+'.bin',{credentials:'omit',referrerPolicy:'no-referrer'});
+  const resp=await fetch('/rise-norte-site-pages/t/review-69/'+mode+'.bin?v=70',{credentials:'omit',referrerPolicy:'no-referrer'});
   if(!resp.ok)throw Error('download');
   const body=new Uint8Array(await resp.arrayBuffer());
   const dec=await crypto.subtle.decrypt({name:'AES-GCM',iv:body.slice(0,12),additionalData:new TextEncoder().encode('review69-'+mode)},key,body.slice(12));
