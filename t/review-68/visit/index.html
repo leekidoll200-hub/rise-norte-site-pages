@@ -1,0 +1,36 @@
+<!doctype html><html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Wj8sV743IY4JQTQxYTqTXQkaSbahCqMCbRP+/wQY/iM=' blob:; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>라이즈노르테 · 검토 전용</title><link rel="icon" href="data:,">
+</head><body data-view68="visit"><main style="font:17px/1.6 system-ui;color:#1b1d23;margin:14vh auto;padding:22px;max-width:470px;word-break:keep-all"><strong>RISE NORTE　/　검토 전용</strong><p id="status" role="status">검토판을 여는 중입니다.</p><noscript>Safari에서 자바스크립트를 허용하고 다시 여세요.</noscript></main><script>(async()=>{
+ const note=document.getElementById('status');
+ const mode=document.body.dataset.view68;
+ const id='rn-v68-unlock',frag=location.hash.slice(1);
+ let secret=frag.startsWith('open-')?frag.slice(5):sessionStorage.getItem(id);
+ if(!/^[0-9A-Za-z_-]{43}$/.test(secret||'')){
+  note.textContent='안내받은 검토 링크 전체를 이 브라우저에서 열어 주세요.';return
+ }
+ try{
+  const bytes=Uint8Array.from(atob(secret.replace(/-/g,'+').replace(/_/g,'/')+'='),x=>x.charCodeAt(0));
+  const key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
+  const resp=await fetch('/rise-norte-site-pages/t/review-68/'+mode+'.bin',{credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!resp.ok)throw Error('download');
+  const body=new Uint8Array(await resp.arrayBuffer());
+  const dec=await crypto.subtle.decrypt({name:'AES-GCM',iv:body.slice(0,12),additionalData:new TextEncoder().encode('review68-'+mode)},key,body.slice(12));
+  const payload=JSON.parse(new TextDecoder().decode(dec));
+  sessionStorage.setItem(id,secret);
+  if(frag.startsWith('open-'))history.replaceState(null,'',location.pathname+location.search);
+  const style=document.createElement('style');style.textContent=payload.style;document.head.append(style);
+  document.title=payload.title;
+  const doc=new DOMParser().parseFromString('<body>'+payload.html+'</body>','text/html');
+  document.body.replaceChildren(...Array.from(doc.body.childNodes,n=>document.importNode(n,true)));
+  if(mode!=='visit'&&mode!=='money')document.body.dataset.role=mode;
+  const link=URL.createObjectURL(new Blob([payload.code],{type:'text/javascript'}));
+  const s=document.createElement('script');s.src=link;
+  s.onload=()=>URL.revokeObjectURL(link);
+  s.onerror=()=>{document.body.textContent='검토판을 불러오지 못했습니다. 같은 링크를 Safari에서 다시 열어 주세요.'};
+  document.head.append(s)
+ }catch(e){note.textContent='검토 링크를 확인해 주세요. 같은 링크를 Safari에서 다시 열면 됩니다.'}
+})().catch(()=>{document.getElementById('status').textContent='Safari 일반 탭에서 검토 링크를 열어 주세요.'});
+</script></body></html>
